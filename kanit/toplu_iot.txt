@@ -1,0 +1,175 @@
+
+══════════════════════════════════════════════════════════════════════
+1) HAM VERİ
+══════════════════════════════════════════════════════════════════════
+ham satır: 2,000,000   (2.2 s)
+
+══════════════════════════════════════════════════════════════════════
+2) TEKRAR EDEN KAYITLAR
+══════════════════════════════════════════════════════════════════════
+tekrar eden (atılan): 4,032   kalan: 1,995,968   (2.1 s)
+
+══════════════════════════════════════════════════════════════════════
+3) KİRLİ KAYITLAR
+══════════════════════════════════════════════════════════════════════
+sensör tablosu: 200 satır
+bolge boştu, sensör tablosundan düzeltildi: 799
+karantinaya alınan (düzeltilemeyen) kayıtlar, nedene göre:
++-------------+-----+
+|neden        |count|
++-------------+-----+
+|sensor_id_bos|830  |
+|nem_bos      |797  |
+|titresim_bos |766  |
+|sicaklik_bos |755  |
++-------------+-----+
+
+karantina yazıldı: s3a://islenmis/iot_karantina/  3,148 satır   (8.2 s)
+
+══════════════════════════════════════════════════════════════════════
+4) PARQUET
+══════════════════════════════════════════════════════════════════════
+Parquet yazıldı: s3a://islenmis/iot/   1,992,820 satır · 14 dosya · 14 bölüm (gün)   (5.9 s)
+denetim: ham 2,000,000 = tekrar 4,032 + karantina 3,148 + temiz 1,992,820  → TUTARLI ✅
+
+══════════════════════════════════════════════════════════════════════
+5) DELTA TABLOSU · sürümler ve zaman yolculuğu
+══════════════════════════════════════════════════════════════════════
+sürüm 0 yazıldı (3.5 s)
+sürüm 1: en eski gün (2026-11-20) silindi → 1,850,476 satır
+zaman yolculuğu: sürüm 0 hâlâ okunabiliyor → 1,992,820 satır
+sürüm 2: sürüm 0'a geri dönüldü → 1,992,820 satır
++-------+-------------------+---------+
+|version|timestamp          |operation|
++-------+-------------------+---------+
+|2      |2026-12-04 14:56:59|RESTORE  |
+|1      |2026-12-04 14:56:55|DELETE   |
+|0      |2026-12-04 14:56:53|WRITE    |
++-------+-------------------+---------+
+
+
+══════════════════════════════════════════════════════════════════════
+6) ANALİZ · modele göre anormal ölçüm oranı (son 7 gün) + fiziksel plan
+══════════════════════════════════════════════════════════════════════
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- Project (6)
+         +- HashAggregate (5)
+            +- Exchange (4)
+               +- HashAggregate (3)
+                  +- Project (2)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [model#6190, anormal#6193, tarih#6194]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/iot]
+PartitionFilters: [isnotnull(tarih#6194), (tarih#6194 > 2026-11-26)]
+ReadSchema: struct<model:string,anormal:boolean>
+
+(2) Project
+Output [2]: [model#6190, anormal#6193]
+Input [3]: [model#6190, anormal#6193, tarih#6194]
+
+(3) HashAggregate
+Input [2]: [model#6190, anormal#6193]
+Keys [1]: [model#6190]
+Functions [2]: [partial_count(1), partial_sum(cast(anormal#6193 as int))]
+Aggregate Attributes [2]: [count#6984L, sum#6985L]
+Results [3]: [model#6190, count#6986L, sum#6987L]
+
+(4) Exchange
+Input [3]: [model#6190, count#6986L, sum#6987L]
+Arguments: hashpartitioning(model#6190, 8), ENSURE_REQUIREMENTS, [plan_id=4350]
+
+(5) HashAggregate
+Input [3]: [model#6190, count#6986L, sum#6987L]
+Keys [1]: [model#6190]
+Functions [2]: [count(1), sum(cast(anormal#6193 as int))]
+Aggregate Attributes [2]: [count(1)#6340L, sum(cast(anormal#6193 as int))#6342L]
+Results [3]: [model#6190, count(1)#6340L AS olcum#6341L, sum(cast(anormal#6193 as int))#6342L AS anormal#6343L]
+
+(6) Project
+Output [4]: [model#6190, olcum#6341L, anormal#6343L, round((cast((anormal#6343L * 100) as double) / cast(olcum#6341L as double)), 2) AS yuzde#6347]
+Input [3]: [model#6190, olcum#6341L, anormal#6343L]
+
+(7) Exchange
+Input [4]: [model#6190, olcum#6341L, anormal#6343L, yuzde#6347]
+Arguments: rangepartitioning(yuzde#6347 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=4354]
+
+(8) Sort
+Input [4]: [model#6190, olcum#6341L, anormal#6343L, yuzde#6347]
+Arguments: [yuzde#6347 DESC NULLS LAST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [4]: [model#6190, olcum#6341L, anormal#6343L, yuzde#6347]
+Arguments: isFinalPlan=false
+
+
++------+------+-------+-----+
+|model |olcum |anormal|yuzde|
++------+------+-------+-----+
+|TX-200|122494|1387   |1.13 |
+|TX-100|204778|648    |0.32 |
+|SN-10 |233849|722    |0.31 |
+|KM-5  |239277|688    |0.29 |
+|SN-12 |195941|536    |0.27 |
++------+------+-------+-----+
+
+sorgu süresi: 0.4 s
+
+══════════════════════════════════════════════════════════════════════
+7) ANALİZ · her gün anormalliğin yoğunlaştığı saat ve o saatteki sensörler
+══════════════════════════════════════════════════════════════════════
++----------+-------+-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|tarih     |tr_saat|anormal|sensorler                                                                                                                                                                                                                                                                                                                                                                                       |
++----------+-------+-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|2026-11-20|17     |163    |[sensor-019, sensor-051, sensor-075, sensor-081, sensor-094, sensor-110, sensor-116, sensor-128, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-172, sensor-183]                                                                                                                                                |
+|2026-11-21|7      |178    |[sensor-020, sensor-028, sensor-039, sensor-042, sensor-043, sensor-044, sensor-049, sensor-055, sensor-056, sensor-077, sensor-078, sensor-083, sensor-084, sensor-099, sensor-106, sensor-113, sensor-126, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-152, sensor-156, sensor-159, sensor-166, sensor-182]|
+|2026-11-22|20     |168    |[sensor-001, sensor-012, sensor-019, sensor-028, sensor-029, sensor-041, sensor-065, sensor-066, sensor-083, sensor-104, sensor-113, sensor-122, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-155, sensor-165, sensor-181, sensor-196]                                                                        |
+|2026-11-23|18     |145    |[sensor-009, sensor-010, sensor-011, sensor-024, sensor-042, sensor-051, sensor-064, sensor-091, sensor-106, sensor-109, sensor-120, sensor-135, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-147, sensor-150, sensor-158, sensor-161, sensor-163]                                                            |
+|2026-11-24|2      |181    |[sensor-006, sensor-023, sensor-065, sensor-068, sensor-072, sensor-077, sensor-084, sensor-123, sensor-126, sensor-128, sensor-129, sensor-132, sensor-135, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-155, sensor-168, sensor-171, sensor-174, sensor-180, sensor-188]                                    |
+|2026-11-25|12     |177    |[sensor-002, sensor-003, sensor-024, sensor-027, sensor-037, sensor-038, sensor-040, sensor-062, sensor-068, sensor-073, sensor-074, sensor-075, sensor-079, sensor-085, sensor-122, sensor-133, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-149, sensor-174, sensor-180, sensor-182, sensor-194, sensor-200]|
+|2026-11-26|7      |168    |[sensor-007, sensor-009, sensor-032, sensor-037, sensor-068, sensor-094, sensor-117, sensor-118, sensor-124, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-154, sensor-192]                                                                                                                                    |
+|2026-11-27|9      |158    |[sensor-005, sensor-010, sensor-013, sensor-017, sensor-035, sensor-042, sensor-043, sensor-047, sensor-064, sensor-077, sensor-079, sensor-082, sensor-102, sensor-106, sensor-122, sensor-129, sensor-132, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-177]                                                |
+|2026-11-28|15     |183    |[sensor-002, sensor-014, sensor-018, sensor-027, sensor-029, sensor-047, sensor-097, sensor-101, sensor-105, sensor-112, sensor-120, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-146, sensor-148, sensor-150, sensor-164, sensor-181, sensor-183]                                                            |
+|2026-11-29|9      |150    |[sensor-003, sensor-010, sensor-046, sensor-114, sensor-116, sensor-118, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-175, sensor-178, sensor-185, sensor-186]                                                                                                                                                |
+|2026-11-30|9      |154    |[sensor-002, sensor-022, sensor-033, sensor-034, sensor-076, sensor-087, sensor-097, sensor-104, sensor-122, sensor-130, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-156, sensor-163, sensor-174, sensor-178, sensor-179, sensor-197]                                                                        |
+|2026-12-01|10     |153    |[sensor-002, sensor-008, sensor-012, sensor-017, sensor-043, sensor-057, sensor-072, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-163, sensor-176, sensor-184, sensor-185, sensor-189]                                                                                                                        |
+|2026-12-02|1      |144    |[sensor-036, sensor-039, sensor-040, sensor-045, sensor-067, sensor-077, sensor-105, sensor-108, sensor-111, sensor-119, sensor-127, sensor-134, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-155, sensor-157, sensor-164, sensor-170, sensor-191]                                                            |
+|2026-12-03|15     |190    |[sensor-013, sensor-031, sensor-055, sensor-066, sensor-073, sensor-074, sensor-080, sensor-083, sensor-085, sensor-104, sensor-134, sensor-136, sensor-137, sensor-138, sensor-139, sensor-140, sensor-141, sensor-142, sensor-143, sensor-144, sensor-145, sensor-154, sensor-161, sensor-168, sensor-171, sensor-194]                                                                        |
++----------+-------+-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+══════════════════════════════════════════════════════════════════════
+8) ANALİZ · eksik ölçüm gönderen sensörler (ortalamanın %95'inden az)
+══════════════════════════════════════════════════════════════════════
++----------+------+-----+---------------------+
+|sensor_id |model |olcum|ortalamaya_gore_yuzde|
++----------+------+-----+---------------------+
+|sensor-031|KM-5  |6602 |66.3                 |
+|sensor-093|TX-100|6624 |66.5                 |
+|sensor-124|SN-10 |6660 |66.8                 |
+|sensor-186|TX-200|6676 |67.0                 |
+|sensor-062|SN-10 |6762 |67.9                 |
+|sensor-155|TX-200|6793 |68.2                 |
+|sensor-115|KM-5  |9110 |91.4                 |
+|sensor-092|KM-5  |9218 |92.5                 |
+|sensor-161|TX-100|9229 |92.6                 |
+|sensor-138|TX-200|9255 |92.9                 |
+|sensor-069|SN-12 |9267 |93.0                 |
+|sensor-184|SN-10 |9296 |93.3                 |
+|sensor-046|SN-12 |9299 |93.3                 |
+|sensor-023|KM-5  |9303 |93.4                 |
++----------+------+-----+---------------------+
+
+sensör başına ortalama ölçüm: 9,964
+
+══════════════════════════════════════════════════════════════════════
+9) ÇARPIKLIK · sensor_id anahtarı
+══════════════════════════════════════════════════════════════════════
+en büyük sensörün payı: %0.52   (eşit dağılımda: %0.50)
+en dolu ÷ ortalama: 1.04   (1'e yakınsa çarpıklık yok)
