@@ -1,0 +1,28 @@
+
+══════════════════════════════════════════════════════════════════════
+1) YÜKLEME · Parquet → 5 dk pencere özetleri → MongoDB
+══════════════════════════════════════════════════════════════════════
+özet satırı: 735,571   (DuckDB 0.9 s)
+MongoDB'ye yazıldı: 735,571 belge   (4.4 s)
+koleksiyon: 735,571 belge · veri 150.1 MB · 200 sensör · son pencere 2026-12-03 23:55:00
+
+══════════════════════════════════════════════════════════════════════
+2) SERVİS SORGUSU · bir sensörün son 1 saati (12 pencere)
+══════════════════════════════════════════════════════════════════════
+
+[İNDEKSSİZ]  1000 sorgu
+  p50  189.69 ms · p95  198.56 ms · p99  201.85 ms · en kötü  217.06 ms · ortalama 190.56 ms
+  plan: SORT ← COLLSCAN · taranan belge 735,571 · taranan indeks anahtarı 0 · dönen 12
+  kart sınırı p99 ≤ 50 ms → KARŞILAMIYOR ❌
+
+indeks oluşturuldu: (sensor_id, pencere_bas)   (0.8 s)
+
+[İNDEKSLİ]  1000 sorgu
+  p50    0.20 ms · p95    0.24 ms · p99    0.30 ms · en kötü    0.43 ms · ortalama 0.20 ms
+  plan: LIMIT ← FETCH ← IXSCAN · taranan belge 12 · taranan indeks anahtarı 12 · dönen 12
+  kart sınırı p99 ≤ 50 ms → KARŞILIYOR ✅
+
+══════════════════════════════════════════════════════════════════════
+3) ÖZET
+══════════════════════════════════════════════════════════════════════
+p99 indekssiz 201.85 ms → indeksli 0.30 ms   (yaklaşık 683 kat)
