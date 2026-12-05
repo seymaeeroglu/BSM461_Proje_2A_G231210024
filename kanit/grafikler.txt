@@ -1,0 +1,41 @@
+Grafik 1 · modele göre anormal oranı
+  TX-200    245,419 ölçüm ·  2,818 anormal · %1.15
+  TX-100    409,549 ölçüm ·  1,296 anormal · %0.32
+  SN-10     466,873 ölçüm ·  1,443 anormal · %0.31
+  KM-5      479,137 ölçüm ·  1,413 anormal · %0.29
+  SN-12     391,842 ölçüm ·  1,106 anormal · %0.28
+  bulgu: TX-200 modelinin anormal oranı %1.15, diğer modellerin ortalaması %0.30 (≈ 3.8 kat).
+
+Grafik 2 · her günün en yoğun saati
+  2026-11-20  saat 17:00 · 163 anormal (günün diğer saatleri ort. 19)
+  2026-11-21  saat 07:00 · 178 anormal (günün diğer saatleri ort. 16)
+  2026-11-22  saat 20:00 · 168 anormal (günün diğer saatleri ort. 17)
+  2026-11-23  saat 18:00 · 145 anormal (günün diğer saatleri ort. 19)
+  2026-11-24  saat 02:00 · 181 anormal (günün diğer saatleri ort. 19)
+  2026-11-25  saat 12:00 · 177 anormal (günün diğer saatleri ort. 18)
+  2026-11-26  saat 07:00 · 168 anormal (günün diğer saatleri ort. 18)
+  2026-11-27  saat 09:00 · 158 anormal (günün diğer saatleri ort. 18)
+  2026-11-28  saat 15:00 · 183 anormal (günün diğer saatleri ort. 17)
+  2026-11-29  saat 09:00 · 150 anormal (günün diğer saatleri ort. 18)
+  2026-11-30  saat 09:00 · 154 anormal (günün diğer saatleri ort. 17)
+  2026-12-01  saat 10:00 · 153 anormal (günün diğer saatleri ort. 18)
+  2026-12-02  saat 01:00 · 144 anormal (günün diğer saatleri ort. 18)
+  2026-12-03  saat 15:00 · 190 anormal (günün diğer saatleri ort. 17)
+  bulgu: anormallik her gün tek bir saatte yoğunlaşıyor ve bu saat günden güne değişiyor (10 farklı saat / 14 gün).
+
+Grafik 3 · eksik ölçüm gönderen sensörler (ortalamanın %95'inden az)
+  sensor-031  6,602 ölçüm · ortalamanın %66.3'i
+  sensor-093  6,624 ölçüm · ortalamanın %66.5'i
+  sensor-124  6,660 ölçüm · ortalamanın %66.8'i
+  sensor-186  6,676 ölçüm · ortalamanın %67.0'i
+  sensor-062  6,762 ölçüm · ortalamanın %67.9'i
+  sensor-155  6,793 ölçüm · ortalamanın %68.2'i
+  sensor-115  9,110 ölçüm · ortalamanın %91.4'i
+  sensor-092  9,218 ölçüm · ortalamanın %92.5'i
+  sensor-161  9,229 ölçüm · ortalamanın %92.6'i
+  sensor-138  9,255 ölçüm · ortalamanın %92.9'i
+  sensor-069  9,267 ölçüm · ortalamanın %93.0'i
+  sensor-184  9,296 ölçüm · ortalamanın %93.3'i
+  bulgu: 14 sensör ortalamanın %95'inden az ölçüm gönderiyor; en kötüsü sensor-031 (%66.3).
+
+✓ grafikler kanit/grafik-*.png
