@@ -1,0 +1,15 @@
+22:14:01 başlangıç: sensorler konusundaki son offset toplamı 1566739
+22:14:01 üretici başladı: 200 olay/s, 300 s (günlük: kanit/kirilma/kafka_60s/uretici.txt)
+22:15:01 ⚡ Kafka DURDURULUYOR (docker stop bsm461-kafka)
+22:16:02 Kafka yeniden başlatılıyor (60 s kapalı kaldı)
+22:16:19 Kafka hazır
+22:19:02 üretici bitti: ✓ toplam 59.159 olay
+22:19:02 akışın yetişmesi için 60 s bekleniyor
+
+SONUÇ · Kafka 60 s kapalı
+  üreticinin 'gönderdim' dediği olay     : 59159
+  Kafka'ya gerçekten ulaşan ileti        : 59289  (üretici olayların ~%0,2'sini bilerek iki kez yollar)
+  ulaşmayan (kayıp)                      : -130
+  → kayıp yok (eksi/sıfır fark = tekrar iletileri)
+  üretici günlüğündeki bağlantı hatası satırı: 7
+  akış işinin okuduğu son offset toplamı : 1626028 (tetik 27) · Kafka'daki: 1626028 · okunmayan: 0

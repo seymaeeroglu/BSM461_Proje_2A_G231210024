@@ -1,0 +1,44 @@
+%6|1796498101.987|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 59996ms in state UP)
+%3|1796498102.080|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.19.0.4:29092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796498102.371|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.19.0.4:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1796498111.519|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Temporary failure in name resolution (after 8009ms in state CONNECT)
+%3|1796498119.455|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 6930ms in state CONNECT)
+%3|1796498136.346|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 6ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796498166.207|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.19.0.4:29092 failed: Connection refused (after 0ms in state CONNECT)
+%4|1796498176.223|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition sensorler(nUSjMgIESQef2+Ypu0M4hA)[2]: new leader-1 not found in cache
+%4|1796498176.224|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition sensorler(nUSjMgIESQef2+Ypu0M4hA)[0]: new leader-1 not found in cache
+%4|1796498176.225|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition sensorler(nUSjMgIESQef2+Ypu0M4hA)[1]: new leader-1 not found in cache
+→ Kafka 'sensorler' · acks=all · idempotent=açık
+→ Kafka 'sensorler' konusuna saniyede ~200 olay · geç oranı 0.05 (en fazla 30 dk) · Ctrl+C ile dur
+  199 olay gönderildi
+  2.165 olay gönderildi
+  4.142 olay gönderildi
+  6.116 olay gönderildi
+  8.077 olay gönderildi
+  10.041 olay gönderildi
+  12.021 olay gönderildi
+  14.189 olay gönderildi
+  16.166 olay gönderildi
+  18.136 olay gönderildi
+  20.102 olay gönderildi
+  22.084 olay gönderildi
+  24.059 olay gönderildi
+  26.029 olay gönderildi
+  28.001 olay gönderildi
+  28.198 olay gönderildi
+  30.171 olay gönderildi
+  32.151 olay gönderildi
+  34.107 olay gönderildi
+  36.082 olay gönderildi
+  38.056 olay gönderildi
+  40.019 olay gönderildi
+  42.196 olay gönderildi
+  44.164 olay gönderildi
+  46.140 olay gönderildi
+  48.114 olay gönderildi
+  50.088 olay gönderildi
+  52.064 olay gönderildi
+  54.039 olay gönderildi
+  56.008 olay gönderildi
+  58.179 olay gönderildi
+✓ toplam 59.159 olay

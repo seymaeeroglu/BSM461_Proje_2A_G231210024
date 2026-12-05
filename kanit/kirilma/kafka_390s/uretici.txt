@@ -1,0 +1,84 @@
+%4|1796498568.711|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+%6|1796498628.701|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 59993ms in state UP)
+%3|1796498628.851|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.19.0.4:29092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796498629.099|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.19.0.4:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1796498629.885|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 7ms in state CONNECT)
+%3|1796498660.741|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 5ms in state CONNECT, 5 identical error(s) suppressed)
+%3|1796498690.755|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 5ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796498720.763|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 5ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796498750.774|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 5ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796498780.782|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 5ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796498820.070|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 5ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796498859.696|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 6ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796498889.701|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 5ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796498927.117|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 6ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796498964.897|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 5ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796498994.902|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 4ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796499023.119|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.19.0.4:29092 failed: Connection refused (after 0ms in state CONNECT)
+→ Kafka 'sensorler' · acks=all · idempotent=açık
+→ Kafka 'sensorler' konusuna saniyede ~200 olay · geç oranı 0.05 (en fazla 30 dk) · Ctrl+C ile dur
+  199 olay gönderildi
+  2.171 olay gönderildi
+  4.139 olay gönderildi
+  6.108 olay gönderildi
+  8.077 olay gönderildi
+  10.042 olay gönderildi
+  12.017 olay gönderildi
+  14.176 olay gönderildi
+  16.151 olay gönderildi
+  18.122 olay gönderildi
+  20.096 olay gönderildi
+  22.063 olay gönderildi
+  24.040 olay gönderildi
+  26.002 olay gönderildi
+  26.199 olay gönderildi
+  28.167 olay gönderildi
+  30.133 olay gönderildi
+  32.108 olay gönderildi
+  34.075 olay gönderildi
+  36.050 olay gönderildi
+  38.026 olay gönderildi
+  40.005 olay gönderildi
+  42.171 olay gönderildi
+  44.134 olay gönderildi
+  46.107 olay gönderildi
+  48.079 olay gönderildi
+  50.053 olay gönderildi
+  52.033 olay gönderildi
+  54.195 olay gönderildi
+  56.157 olay gönderildi
+  58.125 olay gönderildi
+  60.097 olay gönderildi
+  62.064 olay gönderildi
+  64.022 olay gönderildi
+  66.184 olay gönderildi
+  68.151 olay gönderildi
+  70.125 olay gönderildi
+  72.091 olay gönderildi
+  74.061 olay gönderildi
+  76.025 olay gönderildi
+  78.188 olay gönderildi
+  80.163 olay gönderildi
+  82.134 olay gönderildi
+  84.103 olay gönderildi
+  86.079 olay gönderildi
+  88.051 olay gönderildi
+  90.030 olay gönderildi
+  92.001 olay gönderildi
+  92.199 olay gönderildi
+  94.167 olay gönderildi
+  96.129 olay gönderildi
+  98.096 olay gönderildi
+  100.065 olay gönderildi
+  102.034 olay gönderildi
+  104.006 olay gönderildi
+  106.161 olay gönderildi
+  108.140 olay gönderildi
+  110.107 olay gönderildi
+  112.066 olay gönderildi
+  114.028 olay gönderildi
+  116.005 olay gönderildi
+  118.169 olay gönderildi
+  120.137 olay gönderildi
+  122.114 olay gönderildi
+✓ toplam 124.082 olay

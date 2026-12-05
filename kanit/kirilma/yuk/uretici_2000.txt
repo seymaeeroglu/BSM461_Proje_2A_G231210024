@@ -1,0 +1,10 @@
+%4|1796499373.847|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+→ Kafka 'sensorler' · acks=all · idempotent=açık
+→ Kafka 'sensorler' konusuna saniyede ~2000 olay · geç oranı 0.05 (en fazla 30 dk) · Ctrl+C ile dur
+  1.975 olay gönderildi
+  21.689 olay gönderildi
+  41.349 olay gönderildi
+  61.025 olay gönderildi
+  80.701 olay gönderildi
+  100.412 olay gönderildi
+✓ toplam 118.138 olay

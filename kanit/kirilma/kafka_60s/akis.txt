@@ -1,0 +1,91 @@
+	[5.1.4] org.mongodb#mongodb-driver-sync;[5.1.1,5.1.99)
+19:13:56 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+
+▶ akış başladı · watermark 30 minutes · pencere 5 minutes · kip update · tetik 10 seconds
+  checkpoint: file:///kit/.checkpoint/kk/islenmis/_checkpoint/akis_iot_30minutes_update/
+  ölçüm dosyası: kanit/kirilma/kafka_60s/olcum_30minutes_update.jsonl
+
+tetik   gelen  olay/s işlenen/s  süre ms      watermark (UTC) atılan(geç) toplam gelen toplam atılan    oran
+    0       0       0         0     1308  1970-01-01T00:00:00           0            0             0   0.00%
+    1    1578     158       964     1637  1970-01-01T00:00:00           0         1578             0   0.00%
+    2    1975     197      1722     1147  2026-12-05T18:44:09           0         3553             0   0.00%
+    3    1979     198      1940     1020  2026-12-05T18:44:19           0         5532             0   0.00%
+    4    1969     197      3946      499  2026-12-05T18:44:29           0         7501             0   0.00%
+    5    1971     197      3712      531  2026-12-05T18:44:39           0         9472             0   0.00%
+    6    1973     197      3355      588  2026-12-05T18:44:49           0        11445             0   0.00%
+19:16:10 WARN KafkaOffsetReaderAdmin: Error in attempt 1 getting Kafka offsets: 
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396) ~[?:?]
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2073) ~[?:?]
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:165) ~[org.apache.kafka_kafka-clients-3.4.1.jar:?]
+	at org.apache.spark.sql.kafka010.ConsumerStrategy.retrieveAllPartitions(ConsumerStrategy.scala:66) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.ConsumerStrategy.retrieveAllPartitions$(ConsumerStrategy.scala:65) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.SubscribeStrategy.retrieveAllPartitions(ConsumerStrategy.scala:102) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.SubscribeStrategy.assignedTopicPartitions(ConsumerStrategy.scala:113) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.$anonfun$partitionsAssignedToAdmin$1(KafkaOffsetReaderAdmin.scala:499) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.withRetries(KafkaOffsetReaderAdmin.scala:518) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.partitionsAssignedToAdmin(KafkaOffsetReaderAdmin.scala:498) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.fetchLatestOffsets(KafkaOffsetReaderAdmin.scala:297) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaMicroBatchStream.latestOffset(KafkaMicroBatchStream.scala:130) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$4(MicroBatchExecution.scala:491) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$2(MicroBatchExecution.scala:490) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.TraversableLike.$anonfun$map$1(TraversableLike.scala:286) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.Iterator.foreach(Iterator.scala:943) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.Iterator.foreach$(Iterator.scala:943) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1431) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.IterableLike.foreach(IterableLike.scala:74) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.IterableLike.foreach$(IterableLike.scala:73) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractIterable.foreach(Iterable.scala:56) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.TraversableLike.map(TraversableLike.scala:286) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.TraversableLike.map$(TraversableLike.scala:279) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractTraversable.map(Traversable.scala:108) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$1(MicroBatchExecution.scala:479) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcZ$sp.apply(JFunction0$mcZ$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.withProgressLocked(MicroBatchExecution.scala:810) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.constructNextBatch(MicroBatchExecution.scala:475) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:268) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) [scala-library-2.12.18.jar:?]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211) [spark-sql_2.12-3.5.3.jar:3.5.3]
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+19:16:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 68188 milliseconds
+    8     198       3       210      945  2026-12-05T18:46:16           0        11643             0   0.00%
+    9     396     219       434      913  2026-12-05T18:46:17           0        12039             0   0.00%
+   10    1976     198      2113      935  2026-12-05T18:46:19           0        14015             0   0.00%
+   11    1977     198      2077      952  2026-12-05T18:46:29           0        15992             0   0.00%
+   12    1776     178      1960      906  2026-12-05T18:46:39           0        17768             0   0.00%
+   13    1967     197      2213      889  2026-12-05T18:46:49           0        19735             0   0.00%
+   14    1979     198      5061      391  2026-12-05T18:46:59           0        21714             0   0.00%
+   15    1975     197      4418      447  2026-12-05T18:47:09           0        23689             0   0.00%
+   16    1972     197      3612      546  2026-12-05T18:47:19           0        25661             0   0.00%
+   17    1984     198      3475      571  2026-12-05T18:47:29           0        27645             0   0.00%
+   18    1977     198      3060      646  2026-12-05T18:47:39           0        29622             0   0.00%
+   19    1976     198      2827      699  2026-12-05T18:47:49           0        31598             0   0.00%
+   20    1981     198      2576      769  2026-12-05T18:47:59           0        33579             0   0.00%
+   21    1977     198      2429      814  2026-12-05T18:48:09           0        35556             0   0.00%
+   22    1979     198      2272      871  2026-12-05T18:48:19           0        37535             0   0.00%
+   23    1977     198      2259      874  2026-12-05T18:48:29           0        39512             0   0.00%
+   24    1974     197      2243      880  2026-12-05T18:48:39           0        41486             0   0.00%
+   25    1980     198      2308      858  2026-12-05T18:48:49           0        43466             0   0.00%
+   26     586      59       684      857  2026-12-05T18:48:59           0        44052             0   0.00%
+   27       0       0         0      339  2026-12-05T18:49:02           0        44052             0   0.00%
+   28       0       0         0       13  2026-12-05T18:49:02           0        44052             0   0.00%
+
+⏹  480 s doldu, akış durduruluyor
+
+ÖZET · ayar 30minutes_update: toplam gelen 44,052 · watermark nedeniyle atılan 0 (%0.000)

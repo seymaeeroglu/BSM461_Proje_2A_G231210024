@@ -1,0 +1,39 @@
+	[5.1.4] org.mongodb#mongodb-driver-sync;[5.1.1,5.1.99)
+19:47:26 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+
+▶ akış başladı · watermark 30 minutes · pencere 5 minutes · kip update · tetik 10 seconds
+  checkpoint: file:///kit/.checkpoint/yuk/islenmis/_checkpoint/akis_iot_30minutes_update/
+  ölçüm dosyası: kanit/kirilma/yuk/olcum_30minutes_update.jsonl
+
+tetik   gelen  olay/s işlenen/s  süre ms      watermark (UTC) atılan(geç) toplam gelen toplam atılan    oran
+19:47:29 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:29 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:29 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:29 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:29 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:29 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:29 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:29 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:30 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:30 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:30 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:30 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:30 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:30 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:30 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+19:47:30 WARN HDFSBackedStateStoreProvider: The state for version 29 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+   29  199998       0     50864     3932  2026-12-05T19:10:13           0       199998             0   0.00%
+   30  199998   50787    119473     1674  2026-12-05T19:10:18           0       399996             0   0.00%
+   31  199998   21784    126261     1583  2026-12-05T19:10:24           0       599994             0   0.00%
+   32  199998   19990    103841     1926  2026-12-05T19:10:29           0       799992             0   0.00%
+   33  199998   20008    128782     1552  2026-12-05T19:10:34           0       999990             0   0.00%
+   34  199998   20000    146197     1368  2026-12-05T19:10:40           0      1199988             0   0.00%
+   35  199998   20000    139761     1431  2026-12-05T19:10:45           0      1399986             0   0.00%
+   36  199999   20002    132713     1507  2026-12-05T19:10:49           0      1599985             0   0.00%
+   37  199998   19994    151170     1323  2026-12-05T19:10:55           0      1799983             0   0.00%
+   38  199999   20004    136425     1466  2026-12-05T19:11:00           0      1999982             0   0.00%
+   39  199999   19994    149142     1341  2026-12-05T19:11:07           0      2199981             0   0.00%
+   40  199998   20006    158352     1263  2026-12-05T19:11:13           0      2399979             0   0.00%
+   41   69587    6956     51508     1351  2026-12-05T19:11:19           0      2469566             0   0.00%
+   42       0       0         0      442  2026-12-05T19:11:21           0      2469566             0   0.00%
+   43       0       0         0        6  2026-12-05T19:11:21           0      2469566             0   0.00%

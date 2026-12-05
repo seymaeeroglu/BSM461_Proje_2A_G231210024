@@ -1,0 +1,5 @@
+ 5 Ara 2026 Cmt +03 22:52:17
+Kafka son offset toplamı:
+7769071
+akış checkpoint son offset toplamı:
+7769071

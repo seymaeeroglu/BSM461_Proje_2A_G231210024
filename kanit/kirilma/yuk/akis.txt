@@ -1,0 +1,146 @@
+	[5.1.4] org.mongodb#mongodb-driver-sync;[5.1.1,5.1.99)
+19:36:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+
+▶ akış başladı · watermark 30 minutes · pencere 5 minutes · kip update · tetik 10 seconds
+  checkpoint: file:///kit/.checkpoint/yuk/islenmis/_checkpoint/akis_iot_30minutes_update/
+  ölçüm dosyası: kanit/kirilma/yuk/olcum_30minutes_update.jsonl
+
+tetik   gelen  olay/s işlenen/s  süre ms      watermark (UTC) atılan(geç) toplam gelen toplam atılan    oran
+    0       0       0         0     1345  1970-01-01T00:00:00           0            0             0   0.00%
+    1   11863    1291      7738     1533  1970-01-01T00:00:00           0        11863             0   0.00%
+    2   19730    1973     27289      723  2026-12-05T19:06:19           0        31593             0   0.00%
+    3   19718    1972     23872      826  2026-12-05T19:06:29           0        51311             0   0.00%
+    4   19695    1970     18775     1049  2026-12-05T19:06:39           0        71006             0   0.00%
+    5   17767    1777     33586      529  2026-12-05T19:06:49           0        88773             0   0.00%
+    6   19737    1974     34566      571  2026-12-05T19:06:58           0       108510             0   0.00%
+    7    9864     986     10318      956  2026-12-05T19:07:09           0       118374             0   0.00%
+    8   88775    8877     96077      924  2026-12-05T19:07:14           0       207149             0   0.00%
+    9   88808    8879     99006      897  2026-12-05T19:07:29           0       295957             0   0.00%
+   10   88849    8887    106918      831  2026-12-05T19:07:39           0       384806             0   0.00%
+   11   88874    8888    111791      795  2026-12-05T19:07:49           0       473680             0   0.00%
+   12   88791    8878    106209      836  2026-12-05T19:07:59           0       562471             0   0.00%
+   13   88851    8884    110787      802  2026-12-05T19:08:09           0       651322             0   0.00%
+   14  118385   11836    116178     1019  2026-12-05T19:08:19           0       769707             0   0.00%
+   15  199999   20006    152904     1308  2026-12-05T19:08:29           0       969706             0   0.00%
+   16  199999   20000    155158     1289  2026-12-05T19:08:37           0      1169705             0   0.00%
+   17  199998   20000    140055     1428  2026-12-05T19:08:46           0      1369703             0   0.00%
+   18  199999   20002    144612     1383  2026-12-05T19:08:55           0      1569702             0   0.00%
+   19  199999   19994    133779     1495  2026-12-05T19:09:04           0      1769701             0   0.00%
+   20  199999   20004    137268     1457  2026-12-05T19:09:12           0      1969700             0   0.00%
+   21  199998   20000    137267     1457  2026-12-05T19:09:21           0      2169698             0   0.00%
+   22  199998   19996    135134     1480  2026-12-05T19:09:30           0      2369696             0   0.00%
+   23  199998   20004    131232     1524  2026-12-05T19:09:39           0      2569694             0   0.00%
+   24  199998   19994    110864     1804  2026-12-05T19:09:47           0      2769692             0   0.00%
+   25  199998   20006    136053     1470  2026-12-05T19:09:52           0      2969690             0   0.00%
+   26  199998   19992    117577     1701  2026-12-05T19:09:58           0      3169688             0   0.00%
+   27  199998   20000    108400     1845  2026-12-05T19:10:03           0      3369686             0   0.00%
+   28  199999   20004    102040     1960  2026-12-05T19:10:07           0      3569685             0   0.00%
+[314.286s][warning][gc,alloc] spark-listener-group-appStatus: Retried waiting for GCLocker too often allocating 34 words
+[317.559s][warning][gc,alloc] Executor task launch worker for task 1.0 in stage 484.0 (TID 887): Retried waiting for GCLocker too often allocating 22161 words
+Exception in thread "RemoteBlock-temp-file-clean-thread" java.lang.OutOfMemoryError: Java heap space
+Exception in thread "MutableQuantiles-0" java.lang.OutOfMemoryError: Java heap space
+Exception in thread "state-store-maintenance-task" java.lang.OutOfMemoryError: Java heap space
+19:41:19 ERROR Utils: uncaught error in thread Spark Context Cleaner, stopping SparkContext
+java.lang.OutOfMemoryError: Java heap space
+19:41:21 ERROR Executor: Exception in task 7.0 in stage 484.0 (TID 893)
+java.lang.OutOfMemoryError: Java heap space
+19:41:19 ERROR Utils: Uncaught exception in thread driver-heartbeater
+java.lang.OutOfMemoryError: Java heap space
+19:41:21 ERROR Executor: Exception in task 2.0 in stage 484.0 (TID 888)
+java.lang.OutOfMemoryError: Java heap space
+19:41:21 ERROR TaskContextImpl: Error in TaskCompletionListener
+java.lang.OutOfMemoryError: Java heap space
+19:41:19 ERROR Utils: uncaught error in thread spark-listener-group-appStatus, stopping SparkContext
+java.lang.OutOfMemoryError: Java heap space
+19:41:21 ERROR Executor: Exception in task 4.0 in stage 484.0 (TID 890)
+java.lang.OutOfMemoryError: Java heap space
+19:41:21 ERROR Utils: throw uncaught fatal error in thread spark-listener-group-appStatus
+java.lang.OutOfMemoryError: Java heap space
+Exception in thread "spark-listener-group-appStatus" java.lang.OutOfMemoryError: Java heap space
+19:41:21 ERROR Utils: throw uncaught fatal error in thread Spark Context Cleaner
+java.lang.OutOfMemoryError: Java heap space
+Exception in thread "Spark Context Cleaner" java.lang.OutOfMemoryError: Java heap space
+19:41:21 ERROR Executor: Exception in task 1.0 in stage 484.0 (TID 887)
+java.lang.OutOfMemoryError: Java heap space
+	at org.apache.spark.sql.catalyst.expressions.UnsafeRow.copy(UnsafeRow.java:469) ~[spark-catalyst_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider$HDFSBackedStateStore.put(HDFSBackedStateStoreProvider.scala:122) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamingDeduplicateWithinWatermarkExec.putDupInfoIntoState(statefulOperators.scala:1070) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.BaseStreamingDeduplicateExec.$anonfun$doExecute$21(statefulOperators.scala:940) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.BaseStreamingDeduplicateExec.$anonfun$doExecute$21$adapted(statefulOperators.scala:935) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.BaseStreamingDeduplicateExec$$Lambda$4862/0x00000048024ccd98.apply(Unknown Source) ~[?:?]
+	at scala.collection.Iterator$$anon$12.hasNext(Iterator.scala:515) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.Task.run(Task.scala:141) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$2950/0x00000048020bc2d0.apply(Unknown Source) ~[?:?]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]
+19:41:21 ERROR SparkUncaughtExceptionHandler: Uncaught exception in thread Thread[Executor task launch worker for task 7.0 in stage 484.0 (TID 893),5,main]
+java.lang.OutOfMemoryError: Java heap space
+19:41:21 ERROR SparkUncaughtExceptionHandler: Uncaught exception in thread Thread[Executor task launch worker for task 4.0 in stage 484.0 (TID 890),5,main]
+java.lang.OutOfMemoryError: Java heap space
+19:41:21 ERROR SparkUncaughtExceptionHandler: Uncaught exception in thread Thread[Executor task launch worker for task 2.0 in stage 484.0 (TID 888),5,main]
+java.lang.OutOfMemoryError: Java heap space
+19:41:21 ERROR SparkUncaughtExceptionHandler: Uncaught exception in thread Thread[Executor task launch worker for task 1.0 in stage 484.0 (TID 887),5,main]
+java.lang.OutOfMemoryError: Java heap space
+	at org.apache.spark.sql.catalyst.expressions.UnsafeRow.copy(UnsafeRow.java:469) ~[spark-catalyst_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider$HDFSBackedStateStore.put(HDFSBackedStateStoreProvider.scala:122) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamingDeduplicateWithinWatermarkExec.putDupInfoIntoState(statefulOperators.scala:1070) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.BaseStreamingDeduplicateExec.$anonfun$doExecute$21(statefulOperators.scala:940) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.BaseStreamingDeduplicateExec.$anonfun$doExecute$21$adapted(statefulOperators.scala:935) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.BaseStreamingDeduplicateExec$$Lambda$4862/0x00000048024ccd98.apply(Unknown Source) ~[?:?]
+	at scala.collection.Iterator$$anon$12.hasNext(Iterator.scala:515) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.Task.run(Task.scala:141) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$2950/0x00000048020bc2d0.apply(Unknown Source) ~[?:?]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]
+Traceback (most recent call last):
+  File "/kit/is/akis_iot.py", line 137, in <module>
+    p = sorgu.lastProgress
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/streaming/query.py", line 313, in lastProgress
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+py4j.protocol.Py4JJavaError: An error occurred while calling o2022.json.
+: java.lang.OutOfMemoryError: Java heap space
+
+19:41:21 WARN DiskBlockObjectWriter: Error deleting /tmp/blockmgr-1d1771b9-542d-4259-a26a-3ee36ed42beb/37/temp_shuffle_1c0a3989-a161-4957-8068-87aaa1887202
+19:41:21 WARN DiskBlockObjectWriter: Error deleting /tmp/blockmgr-1d1771b9-542d-4259-a26a-3ee36ed42beb/36/temp_shuffle_6fa7ee8e-22fe-45eb-9661-678a0018932f
+19:41:21 WARN DiskBlockObjectWriter: Error deleting /tmp/blockmgr-1d1771b9-542d-4259-a26a-3ee36ed42beb/0d/temp_shuffle_6caf0e17-7038-4c12-8ec5-5fa68327e924
+19:41:21 WARN DiskBlockObjectWriter: Error deleting /tmp/blockmgr-1d1771b9-542d-4259-a26a-3ee36ed42beb/13/temp_shuffle_6997b737-252e-4c2e-88c6-882e79440cef
+19:41:21 WARN DiskBlockObjectWriter: Error deleting /tmp/blockmgr-1d1771b9-542d-4259-a26a-3ee36ed42beb/1a/temp_shuffle_07099c6f-5910-4ac9-bb27-d833fd7eae5a
+19:41:21 WARN DiskBlockObjectWriter: Error deleting /tmp/blockmgr-1d1771b9-542d-4259-a26a-3ee36ed42beb/3d/temp_shuffle_dbded6fc-10f5-4537-9c6a-0f9b23c1e234
+19:41:21 WARN DiskBlockObjectWriter: Error deleting /tmp/blockmgr-1d1771b9-542d-4259-a26a-3ee36ed42beb/07/temp_shuffle_d0ab8510-50b4-4e53-aff9-91998aeaa0a8
+19:41:21 WARN DiskBlockObjectWriter: Error deleting /tmp/blockmgr-1d1771b9-542d-4259-a26a-3ee36ed42beb/03/temp_shuffle_71994800-f80d-442e-bad9-e1c0bf089010
