@@ -1,0 +1,138 @@
+makine: Spark local · 15 çekirdek · tekrar 3 (+1 ısınma) · csv kanit/olcumler.csv
+
+══════════════════════════════════════════════════════════════════════
+1) Z1 · OLAY BAŞINA BAYT ve SAKLAMA HACMİ
+══════════════════════════════════════════════════════════════════════
+ham JSON   : 2,000,000 satır · 287.2 MB · 14 dosya · olay başına 143.6 bayt
+Parquet    : 1,992,820 satır · 31.6 MB · 15 dosya · olay başına 15.9 bayt (temizlenmiş + model, tarih, tr_saat, anormal sütunları eklenmiş)
+sıkışma    : Parquet / JSON = 0.110  (≈ 9.1 kat küçük)
+
+senaryo: ortalama 60,000 olay/s · tepe ×4 = 240,000 olay/s · saklama 365 gün
+günde 5,184,000,000 olay (5.18 milyar)
+ölçek      JSON / gün   JSON / saklama   Parquet / gün   Parquet / saklama   tepe giriş
+×1            0.74 TB         271.7 TB         0.08 TB             30.0 TB       34 MB/s
+×10           7.44 TB        2716.7 TB         0.82 TB            300.1 TB      345 MB/s
+×100         74.43 TB       27167.1 TB         8.22 TB           3001.3 TB     3446 MB/s
+
+══════════════════════════════════════════════════════════════════════
+2) Z2 · AYNI SORGU İKİ BİÇİMDE · sensör başına anormal ölçüm sayısı
+══════════════════════════════════════════════════════════════════════
+JSON    : ort 0.54 s (min 0.51 · max 0.57 · 3 tekrar)
+Parquet : ort 0.21 s (min 0.18 · max 0.22 · 3 tekrar)   → 2.6 kat hızlı
+
+══════════════════════════════════════════════════════════════════════
+3) Z2 · SIKIŞTIRMA KODEĞİ · snappy / zstd / gzip
+══════════════════════════════════════════════════════════════════════
+kodek     yazma s  boyut MB  JSON'a oran  okuma (sorgu) s
+snappy        7.5      31.6        0.110             0.17
+zstd          3.2      27.8        0.097             0.14
+gzip          2.8      27.7        0.096             0.14
+
+══════════════════════════════════════════════════════════════════════
+4) Z3 · BÖLÜM ANAHTARI ADAYLARI · 8 bölüme dağıtınca en dolu ÷ ortalama
+══════════════════════════════════════════════════════════════════════
+anahtar    farklı değer  en büyük pay  8 bölüm: en dolu÷ort  boş bölüm
+sensor_id           200         0.52%                  1.32          0
+bolge                 7        14.51%                  3.44          4
+model                 5        24.04%                  3.80          4
+tarih                14         7.14%                  2.29          1
+tr_saat              24         4.18%                  1.67          1
+
+══════════════════════════════════════════════════════════════════════
+5) Z4 · DOSYA SAYISI ve ORTALAMA BOYUT
+══════════════════════════════════════════════════════════════════════
+ham JSON        14 dosya · toplam    287.2 MB · ortalama  20.51 MB/dosya
+Parquet         15 dosya · toplam     31.6 MB · ortalama   2.11 MB/dosya
+Delta tablo     19 dosya · toplam     31.7 MB · ortalama   1.67 MB/dosya
+
+══════════════════════════════════════════════════════════════════════
+6) Z5 · PERFORMANS KARARI · broadcast join ↔ sort-merge join · shuffle bölümü 8 ↔ 200
+══════════════════════════════════════════════════════════════════════
+broadcast · 8 bölüm    plan: BroadcastHashJoin ort 0.22 s (min 0.20 · max 0.26 · 3 tekrar)
+sort-merge · 8 bölüm   plan: SortMergeJoin     ort 0.35 s (min 0.32 · max 0.40 · 3 tekrar)
+broadcast · 200 bölüm  plan: BroadcastHashJoin ort 0.31 s (min 0.28 · max 0.35 · 3 tekrar)
+
+broadcast, sort-merge'e göre 1.56 kat · 8 bölüm, 200 bölüme göre 1.37 kat
+
+Kazanan ayarın planı (broadcast · 8 bölüm):
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- HashAggregate (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- Project (8)
+            +- BroadcastHashJoin Inner BuildRight (7)
+               :- Project (3)
+               :  +- Filter (2)
+               :     +- Scan parquet  (1)
+               +- BroadcastExchange (6)
+                  +- Filter (5)
+                     +- Scan csv  (4)
+
+
+(1) Scan parquet 
+Output [3]: [sensor_id#2184, anormal#2193, tarih#2194]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/iot]
+PushedFilters: [IsNotNull(sensor_id)]
+ReadSchema: struct<sensor_id:string,anormal:boolean>
+
+(2) Filter
+Input [3]: [sensor_id#2184, anormal#2193, tarih#2194]
+Condition : isnotnull(sensor_id#2184)
+
+(3) Project
+Output [2]: [sensor_id#2184, anormal#2193]
+Input [3]: [sensor_id#2184, anormal#2193, tarih#2194]
+
+(4) Scan csv 
+Output [2]: [sensor_id#2173, model#2175]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/iot/sensorler.csv]
+PushedFilters: [IsNotNull(sensor_id)]
+ReadSchema: struct<sensor_id:string,model:string>
+
+(5) Filter
+Input [2]: [sensor_id#2173, model#2175]
+Condition : isnotnull(sensor_id#2173)
+
+(6) BroadcastExchange
+Input [2]: [sensor_id#2173, model#2175]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=4425]
+
+(7) BroadcastHashJoin
+Left keys [1]: [sensor_id#2184]
+Right keys [1]: [sensor_id#2173]
+Join type: Inner
+Join condition: None
+
+(8) Project
+Output [2]: [anormal#2193, model#2175]
+Input [4]: [sensor_id#2184, anormal#2193, sensor_id#2173, model#2175]
+
+(9) HashAggregate
+Input [2]: [anormal#2193, model#2175]
+Keys [1]: [model#2175]
+Functions [2]: [partial_count(1), partial_sum(cast(anormal#2193 as int))]
+Aggregate Attributes [2]: [count#2882L, sum#2883L]
+Results [3]: [model#2175, count#2884L, sum#2885L]
+
+(10) Exchange
+Input [3]: [model#2175, count#2884L, sum#2885L]
+Arguments: hashpartitioning(model#2175, 8), ENSURE_REQUIREMENTS, [plan_id=4430]
+
+(11) HashAggregate
+Input [3]: [model#2175, count#2884L, sum#2885L]
+Keys [1]: [model#2175]
+Functions [2]: [count(1), sum(cast(anormal#2193 as int))]
+Aggregate Attributes [2]: [count(1)#2875L, sum(cast(anormal#2193 as int))#2877L]
+Results [3]: [model#2175, count(1)#2875L AS olcum#2876L, sum(cast(anormal#2193 as int))#2877L AS anormal#2878L]
+
+(12) AdaptiveSparkPlan
+Output [3]: [model#2175, olcum#2876L, anormal#2878L]
+Arguments: isFinalPlan=false
+
+
+
+✓ ölçümler kanit/olcumler.csv dosyasına eklendi
+

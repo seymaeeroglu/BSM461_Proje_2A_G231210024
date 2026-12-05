@@ -1,0 +1,33 @@
+zaman,bilesen,olcum,deger,birim,tekrar,aciklama
+2026-12-05 17:16,Z1,json_olay_basina_bayt,143.5772,bayt,1,2000000 satır ortalaması
+2026-12-05 17:16,Z1,parquet_olay_basina_bayt,15.862,bayt,1,31.6 MB / 1992820 satır
+2026-12-05 17:16,Z1,hacim_x1_json_saklama,271.671,TB,1,60000 olay/s × 1 × 144 B × 86400 × 365
+2026-12-05 17:16,Z1,hacim_x1_parquet_saklama,30.0135,TB,1,Parquet 15.9 B/olay ile
+2026-12-05 17:16,Z1,tepe_giris_x1,34.4585,MB/s,1,"240,000 olay/s JSON"
+2026-12-05 17:16,Z1,hacim_x10_json_saklama,2716.71,TB,1,60000 olay/s × 10 × 144 B × 86400 × 365
+2026-12-05 17:16,Z1,hacim_x10_parquet_saklama,300.1348,TB,1,Parquet 15.9 B/olay ile
+2026-12-05 17:16,Z1,tepe_giris_x10,344.5852,MB/s,1,"2,400,000 olay/s JSON"
+2026-12-05 17:16,Z1,hacim_x100_json_saklama,27167.1003,TB,1,60000 olay/s × 100 × 144 B × 86400 × 365
+2026-12-05 17:16,Z1,hacim_x100_parquet_saklama,3001.3478,TB,1,Parquet 15.9 B/olay ile
+2026-12-05 17:16,Z1,tepe_giris_x100,3445.8524,MB/s,1,"24,000,000 olay/s JSON"
+2026-12-05 17:16,Z2,sorgu_json,0.5443,s,3,"titresim>1 sensör başına sayım, şema elle verildi"
+2026-12-05 17:16,Z2,sorgu_parquet,0.2064,s,3,aynı sorgu
+2026-12-05 17:16,Z2,boyut_json,287.1544,MB,1,14 dosya
+2026-12-05 17:16,Z2,boyut_parquet_snappy,31.6101,MB,1,"15 dosya (toplu hat çıktısı, varsayılan kodek)"
+2026-12-05 17:17,Z2,kodek_snappy_boyut,31.6069,MB,1,yazma 7.5 s
+2026-12-05 17:17,Z2,kodek_snappy_okuma,0.1676,s,3,aynı sorgu
+2026-12-05 17:17,Z2,kodek_zstd_boyut,27.8466,MB,1,yazma 3.2 s
+2026-12-05 17:17,Z2,kodek_zstd_okuma,0.1363,s,3,aynı sorgu
+2026-12-05 17:17,Z2,kodek_gzip_boyut,27.6788,MB,1,yazma 2.8 s
+2026-12-05 17:17,Z2,kodek_gzip_okuma,0.1351,s,3,aynı sorgu
+2026-12-05 17:17,Z3,anahtar_sensor_id_8bolum_endolu_ort,1.3205,oran,1,200 farklı değer · en büyük pay %0.52 · boş bölüm 0
+2026-12-05 17:17,Z3,anahtar_bolge_8bolum_endolu_ort,3.4362,oran,1,7 farklı değer · en büyük pay %14.51 · boş bölüm 4
+2026-12-05 17:17,Z3,anahtar_model_8bolum_endolu_ort,3.7977,oran,1,5 farklı değer · en büyük pay %24.04 · boş bölüm 4
+2026-12-05 17:17,Z3,anahtar_tarih_8bolum_endolu_ort,2.2858,oran,1,14 farklı değer · en büyük pay %7.14 · boş bölüm 1
+2026-12-05 17:17,Z3,anahtar_tr_saat_8bolum_endolu_ort,1.6671,oran,1,24 farklı değer · en büyük pay %4.18 · boş bölüm 1
+2026-12-05 17:17,Z4,dosya_ham,14,dosya,1,toplam 287.2 MB · ort 20.51 MB
+2026-12-05 17:17,Z4,dosya_parquet,15,dosya,1,toplam 31.6 MB · ort 2.11 MB
+2026-12-05 17:17,Z4,dosya_delta,19,dosya,1,toplam 31.7 MB · ort 1.67 MB
+2026-12-05 17:17,Z5,join_broadcast_8bölüm,0.2244,s,3,plan BroadcastHashJoin · AQE kapalı
+2026-12-05 17:17,Z5,join_sort-merge_8bölüm,0.3508,s,3,plan SortMergeJoin · AQE kapalı
+2026-12-05 17:17,Z5,join_broadcast_200bölüm,0.3072,s,3,plan BroadcastHashJoin · AQE kapalı
