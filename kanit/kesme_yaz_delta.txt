@@ -1,0 +1,3 @@
+önce: klasörde 40 .parquet dosyası
+▶ delta üzerine yazma başladı · süreç yazma ortasında otomatik öldürülecek
+⚡ yazma 20.6 s sonra klasöre ulaştı (o an 42 .parquet dosyası) → Spark süreci SIGKILL ile öldürülüyor (ani çökme)

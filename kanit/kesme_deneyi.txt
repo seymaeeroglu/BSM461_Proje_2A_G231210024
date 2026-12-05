@@ -1,0 +1,14 @@
+beklenen satır (sağlam bir sürüm): 9,964,100
+
+── Delta ─────────────────────────────────────────
++-------+-------------------+---------+
+|version|timestamp          |operation|
++-------+-------------------+---------+
+|0      |2026-12-05 17:44:21|WRITE    |
++-------+-------------------+---------+
+
+Delta okunan satır: 9,964,100 → SAĞLAM ✅   (klasörde 55 .parquet dosyası var; günlükte olmayanlar okunmaz)
+
+── Çıplak Parquet ────────────────────────────────
+klasörde 0 .parquet dosyası · _SUCCESS işareti: YOK
+Parquet okunamadı ❌: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
