@@ -1,0 +1,8 @@
+pencere (sensör × 5 dk) sayısı : referans 1,374 · deney 1,374 · ortak 1,374
+toplam ölçüm                    : referans 41,694 · deney 41,694 · fark +0
+yalnız referansta olan pencere  : 0   (deneyde KAYIP pencere)
+yalnız deneyde olan pencere     : 0
+deneyde EKSİK sayılan pencere   : 0  (toplam 0 ölçüm)
+deneyde FAZLA sayılan pencere   : 0  (toplam 0 ölçüm · çift sayım)
+
+sonuç: yeniden başlatmada KAYIP YOK, ÇİFT SAYIM YOK ✅

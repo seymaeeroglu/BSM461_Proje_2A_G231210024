@@ -31,6 +31,7 @@ ap.add_argument("--kafka", default="kafka:29092")
 ap.add_argument("--mongo", default="mongodb://mongo:27017")
 ap.add_argument("--kok", default="s3a://", help="depo kökü (checkpoint ve sensör tablosu)")
 ap.add_argument("--kanit", default="kanit/akis", help="ölçüm dosyalarının klasörü")
+ap.add_argument("--koleksiyon", default="pencereler", help="pencere özetlerinin MongoDB koleksiyonu")
 ap.add_argument("--checkpoint-kok", default=None,
                 help="checkpoint kökü (varsayılan: --kok, yani S3). Ör. file:///kit/.checkpoint/ → yerel disk")
 a = ap.parse_args()
@@ -104,7 +105,7 @@ def tetik_isle(df, batch_id):
     if sonuc.isEmpty():
         sonuc.unpersist()
         return
-    mongo_yaz(sonuc, "pencereler")
+    mongo_yaz(sonuc, a.koleksiyon)
     # alarm günlüğü: her tetikteki alarm ayrı satır (ilk ne zaman yazıldığı = uyarı süresi ölçümü)
     alarmlar = (sonuc.filter("alarm")
                 .withColumn("_id", F.concat_ws("|", "_id", F.lit(etiket), F.lit(str(batch_id))))
