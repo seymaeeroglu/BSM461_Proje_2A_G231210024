@@ -31,3 +31,32 @@ zaman,bilesen,olcum,deger,birim,tekrar,aciklama
 2026-12-05 17:17,Z5,join_broadcast_8bölüm,0.2244,s,3,plan BroadcastHashJoin · AQE kapalı
 2026-12-05 17:17,Z5,join_sort-merge_8bölüm,0.3508,s,3,plan SortMergeJoin · AQE kapalı
 2026-12-05 17:17,Z5,join_broadcast_200bölüm,0.3072,s,3,plan BroadcastHashJoin · AQE kapalı
+2026-12-04 18:15,Z10,ham_satir,2000000,satır,1,kanit/toplu_iot.txt
+2026-12-04 18:15,Z10,tekrar_atilan,4032,satır,1,"(sensor_id, olay_zamani) tekrarı · kanit/toplu_iot.txt"
+2026-12-04 18:15,Z10,bolge_bos_duzeltilen,799,satır,1,"bolge sensör tablosundan dolduruldu · kanit/toplu_iot.txt"
+2026-12-04 18:15,Z10,karantina_sensor_id_bos,830,satır,1,kanit/toplu_iot.txt
+2026-12-04 18:15,Z10,karantina_nem_bos,797,satır,1,kanit/toplu_iot.txt
+2026-12-04 18:15,Z10,karantina_titresim_bos,766,satır,1,kanit/toplu_iot.txt
+2026-12-04 18:15,Z10,karantina_sicaklik_bos,755,satır,1,kanit/toplu_iot.txt
+2026-12-04 18:15,Z10,karantina_toplam,3148,satır,1,"s3a://islenmis/iot_karantina/ · kanit/toplu_iot.txt"
+2026-12-04 18:15,Z10,temiz_satir,1992820,satır,1,"ham = tekrar + karantina + temiz · kanit/toplu_iot.txt"
+2026-12-04 18:52,Z6,servis_p99_indekssiz,201.85,ms,1000,"COLLSCAN · 735571 belge · kanit/servis_olcum.txt"
+2026-12-04 18:52,Z6,servis_p99_indeksli,0.30,ms,1000,"IXSCAN (sensor_id, pencere_bas) · kanit/servis_olcum.txt"
+2026-12-05 19:30,Z7,kesme_delta_okunan,9964100,satır,1,"SIGKILL 20.6 s · sağlam sürüm okundu · kanit/kesme_deneyi.txt"
+2026-12-05 19:30,Z7,kesme_parquet_okunan,0,satır,1,"SIGKILL 11.7 s · UNABLE_TO_INFER_SCHEMA · kanit/kesme_deneyi.txt"
+2026-12-04 18:25,Z8,watermark_2dk_atilan_s3,4.561,%,1,"113549 gelen · 5179 atılan · S3 checkpoint · kanit/akis/olcum_2minutes_update.jsonl"
+2026-12-04 18:44,Z8,watermark_2dk_atilan_disk,4.586,%,1,"116975 gelen · 5364 atılan · disk checkpoint · kanit/akis/disk/"
+2026-12-05 15:21,Z8,watermark_10dk_atilan,3.338,%,1,"229656 gelen · 7667 atılan · kanit/akis/10dk/"
+2026-12-05 17:47,Z8,watermark_30dk_atilan,0.000,%,1,"824009 gelen · 0 atılan · kanit/akis/30dk/"
+2026-12-05 17:47,Z8,alarm_ilk_uyari_p50,9.2,s,100,"100 pencere · kanit/alarm_olcum.txt"
+2026-12-05 17:47,Z8,alarm_ilk_uyari_en_uzun,29.4,s,100,"kart sınırı 600 s · kanit/alarm_olcum.txt"
+2026-12-05 21:24,Z8,yeniden_baslatma_eksik_pencere,0,pencere,1,"kill -9 sonrası · 1374 pencere · kanit/yeniden_baslatma.txt"
+2026-12-05 21:24,Z8,yeniden_baslatma_fazla_pencere,0,pencere,1,"çift sayım yok · 41694 ölçüm · kanit/yeniden_baslatma.txt"
+2026-12-05 21:40,Z8,gec03_uretici_gonderilen,118157,olay,1,kanit/gec03/uretici.txt
+2026-12-05 21:40,Z8,gec03_30dk_atilan,0.000,%,1,"118376 gelen · 0 atılan · kanit/gec03/"
+2026-12-05 21:40,Z8,gec03_10dk_atilan,19.707,%,1,"118376 gelen · 23328 atılan · kanit/gec03/"
+2026-12-05 22:20,Z11,kafka_60s_kayip,0,olay,1,"59159 gönderildi · 59289 ulaştı · kanit/kirilma/kafka_60s/sonuc.txt"
+2026-12-05 22:34,Z11,kafka_390s_kayip,20290,olay,1,"124082 gönderildi · 103792 ulaştı · %16.35 sessiz kayıp · kanit/kirilma/kafka_390s/sonuc.txt"
+2026-12-05 22:41,Z11,tepe_30000_geride,317016,ileti,1,"kanit/kirilma/yuk/sonuc.txt"
+2026-12-05 22:41,Z11,tepe_60000_geride,2269568,ileti,1,"1 GB sürücü belleğinde OutOfMemoryError · kanit/kirilma/yuk/sonuc.txt"
+2026-12-05 22:48,Z11,tepe_4g_eritilen,2469566,olay,1,"--driver-memory 4g · 13 tetik · kanit/kirilma/yuk/akis_4g.txt"

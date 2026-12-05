@@ -8,7 +8,7 @@ ve her grafiğin altına konacak bulgu cümlesini ölçülen sayılarla yazar.
   toplu soru 2: Anormallik günün hangi saatinde yoğunlaşıyor, her gün aynı mı? → kanit/grafik-2-gun-saat.png
   ek          : Sensör başına veri kaybı (ortalamaya göre eksik ölçüm)          → kanit/grafik-3-kayip.png
 
-  docker compose exec araclar python araclar/grafikler.py | tee kanit/grafikler.txt
+  docker compose exec araclar python analiz/grafikler.py | tee kanit/grafikler.txt
 """
 import argparse
 import duckdb

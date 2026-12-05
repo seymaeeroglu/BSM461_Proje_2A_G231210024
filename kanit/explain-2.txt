@@ -1,0 +1,85 @@
+6) Z5 · PERFORMANS KARARI · broadcast join ↔ sort-merge join · shuffle bölümü 8 ↔ 200
+══════════════════════════════════════════════════════════════════════
+broadcast · 8 bölüm    plan: BroadcastHashJoin ort 0.22 s (min 0.20 · max 0.26 · 3 tekrar)
+sort-merge · 8 bölüm   plan: SortMergeJoin     ort 0.35 s (min 0.32 · max 0.40 · 3 tekrar)
+broadcast · 200 bölüm  plan: BroadcastHashJoin ort 0.31 s (min 0.28 · max 0.35 · 3 tekrar)
+
+broadcast, sort-merge'e göre 1.56 kat · 8 bölüm, 200 bölüme göre 1.37 kat
+
+Kazanan ayarın planı (broadcast · 8 bölüm):
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- HashAggregate (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- Project (8)
+            +- BroadcastHashJoin Inner BuildRight (7)
+               :- Project (3)
+               :  +- Filter (2)
+               :     +- Scan parquet  (1)
+               +- BroadcastExchange (6)
+                  +- Filter (5)
+                     +- Scan csv  (4)
+
+
+(1) Scan parquet 
+Output [3]: [sensor_id#2184, anormal#2193, tarih#2194]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/iot]
+PushedFilters: [IsNotNull(sensor_id)]
+ReadSchema: struct<sensor_id:string,anormal:boolean>
+
+(2) Filter
+Input [3]: [sensor_id#2184, anormal#2193, tarih#2194]
+Condition : isnotnull(sensor_id#2184)
+
+(3) Project
+Output [2]: [sensor_id#2184, anormal#2193]
+Input [3]: [sensor_id#2184, anormal#2193, tarih#2194]
+
+(4) Scan csv 
+Output [2]: [sensor_id#2173, model#2175]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/iot/sensorler.csv]
+PushedFilters: [IsNotNull(sensor_id)]
+ReadSchema: struct<sensor_id:string,model:string>
+
+(5) Filter
+Input [2]: [sensor_id#2173, model#2175]
+Condition : isnotnull(sensor_id#2173)
+
+(6) BroadcastExchange
+Input [2]: [sensor_id#2173, model#2175]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=4425]
+
+(7) BroadcastHashJoin
+Left keys [1]: [sensor_id#2184]
+Right keys [1]: [sensor_id#2173]
+Join type: Inner
+Join condition: None
+
+(8) Project
+Output [2]: [anormal#2193, model#2175]
+Input [4]: [sensor_id#2184, anormal#2193, sensor_id#2173, model#2175]
+
+(9) HashAggregate
+Input [2]: [anormal#2193, model#2175]
+Keys [1]: [model#2175]
+Functions [2]: [partial_count(1), partial_sum(cast(anormal#2193 as int))]
+Aggregate Attributes [2]: [count#2882L, sum#2883L]
+Results [3]: [model#2175, count#2884L, sum#2885L]
+
+(10) Exchange
+Input [3]: [model#2175, count#2884L, sum#2885L]
+Arguments: hashpartitioning(model#2175, 8), ENSURE_REQUIREMENTS, [plan_id=4430]
+
+(11) HashAggregate
+Input [3]: [model#2175, count#2884L, sum#2885L]
+Keys [1]: [model#2175]
+Functions [2]: [count(1), sum(cast(anormal#2193 as int))]
+Aggregate Attributes [2]: [count(1)#2875L, sum(cast(anormal#2193 as int))#2877L]
+Results [3]: [model#2175, count(1)#2875L AS olcum#2876L, sum(cast(anormal#2193 as int))#2877L AS anormal#2878L]
+
+(12) AdaptiveSparkPlan
+Output [3]: [model#2175, olcum#2876L, anormal#2878L]
+Arguments: isFinalPlan=false

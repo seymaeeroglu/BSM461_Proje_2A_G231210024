@@ -66,7 +66,7 @@ docker compose exec araclar python araclar/senaryo.py --grup G231210024 --sablon
 docker compose exec araclar python araclar/uretici.py --grup G231210024 --sablon iot --toplu 2000000 --gun 14
 
 # Veri tanıma: kirli kayıt, tekrar, çarpıklık, arızalı sensör grubu (DuckDB, ~1 dk)
-docker compose exec araclar python araclar/veriye_bak.py
+docker compose exec araclar python analiz/veriye_bak.py
 ```
 
 Ham veri depoya konmadı; yukarıdaki komut aynı grup koduyla aynı veriyi üretir.
@@ -98,7 +98,7 @@ docker compose exec spark spark-submit is/kesme_deneyi.py --adim yaz --bicim par
 docker compose exec spark spark-submit is/kesme_deneyi.py --adim kontrol
 
 # Z10 grafikler (toplu soruların cevabı) → kanit/grafik-*.png
-docker compose exec araclar python araclar/grafikler.py
+docker compose exec araclar python analiz/grafikler.py
 ```
 
 Z7'de `yaz` adımı, yazma hedef klasöre dokunduğu anda Spark sürecini SIGKILL ile öldürür.
@@ -219,8 +219,9 @@ Kitin `is/toplu_is.py` ve `is/akis_iskelet.py` iskeletleri yerinde bırakıldı;
 
 ```
 is/          Spark işleri: toplu_iot.py, akis_iot.py, olcumler.py, kesme_deneyi.py
-araclar/     üretici (kitin), veriye_bak.py, servis_olcum.py, alarm_olcum.py, pano.py, grafikler.py,
-             yeniden_baslatma.py, kirilma_kafka.sh, kirilma_yuk.sh
+analiz/      Python analiz betikleri: veriye_bak.py (veri tanıma), grafikler.py (toplu soruların grafikleri)
+araclar/     üretici (kitin), servis_olcum.py, alarm_olcum.py, pano.py, yeniden_baslatma.py,
+             kirilma_kafka.sh, kirilma_yuk.sh
 kanit/       bütün çıktılar (rapordaki her sayının kaynağı)
 ```
 
@@ -229,7 +230,8 @@ kanit/       bütün çıktılar (rapordaki her sayının kaynağı)
 | Ortam | `kanit/ortam.png` |
 | Senaryo kartı | `kanit/senaryo.txt` |
 | Veri tanıma | `kanit/toplu_uretim.txt`, `kanit/veri_tanima.txt` |
-| Toplu hat, explain | `kanit/toplu_iot.txt` |
+| Toplu hat | `kanit/toplu_iot.txt` |
+| explain() çıktıları | `kanit/explain-1.txt` (analiz sorgusu: PartitionFilters, iki Exchange), `kanit/explain-2.txt` (broadcast join planı ve süreleri) |
 | Z1–Z5 ölçümleri | `kanit/olcumler.txt`, `kanit/olcumler.csv`, `kanit/spark-ui-1/2/3.png` |
 | Z6 servis | `kanit/servis_olcum.txt` |
 | Z7 atomik yazma | `kanit/kesme_deneyi.txt`, `kanit/kesme_yaz_delta.txt`, `kanit/kesme_yaz_parquet.txt` |
@@ -240,7 +242,9 @@ kanit/       bütün çıktılar (rapordaki her sayının kaynağı)
 
 Kanıt dosyalarımız `<komut> | tee kanit/<ad>.txt` ile kaydedildi. Bu README'deki komutlar `tee` olmadan yazıldı ki
 yeniden çalıştırmak kanıtları ezmesin; yalnızca `olcumler.py` (`kanit/olcumler.csv`'ye satır ekler), `grafikler.py`,
-`pano.py` ve akış işi (`kanit/akis/*.jsonl`) dosya yazar. Denemeden sonra kanıtları geri almak için:
+`pano.py` ve akış işi (`kanit/akis/*.jsonl`) dosya yazar.
+`kanit/olcumler.csv` bütün ölçümlerin tek tablosudur: Z1–Z5 satırlarını `olcumler.py` yazdı, Z6–Z11 satırları
+ilgili kanıt dosyalarındaki sonuçlardan eklendi (açıklama sütununda kaynak dosya yazılı). Denemeden sonra kanıtları geri almak için:
 
 ```bash
 git checkout -- kanit && git clean -fd kanit
